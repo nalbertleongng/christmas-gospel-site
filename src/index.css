@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #050914;
+    color: #fef7e0;
+    font-family: "Noto Sans TC", "Noto Sans CJK TC", "Noto Sans CJK HK", system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, .font-story {
+    font-family: "Noto Serif TC", "Noto Serif CJK TC", "Noto Serif CJK HK", Georgia, serif;
+  }
+}
+
+.golden-glow {
+  box-shadow: 0 0 40px rgba(234, 179, 75, 0.14), 0 18px 50px rgba(3, 7, 18, 0.72);
+}
+
+.story-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.story-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .story-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
