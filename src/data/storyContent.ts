@@ -112,8 +112,8 @@ export const CONTENT: Record<Lang, SiteStrings> = {
     heroTitle: '最珍貴的禮物',
     heroSubtitle: '在伯利恆繁星閃爍的夜空下，細讀二千多年前那份充滿愛與盼望的聖誕故事。',
     heroPrimaryCta: '翻開故事',
-    scriptureLabel: '和合本聖經',
-    paraphraseDisclaimer: '以上經文引自《和合本聖經》（繁體，公有領域）。',
+    scriptureLabel: '聖經經文（和合本）',
+    paraphraseDisclaimer: '經文引自《和合本聖經》（公有領域）。',
     chapters: [
       {
         id: 'chapter-1',
@@ -139,8 +139,8 @@ export const CONTENT: Record<Lang, SiteStrings> = {
           '創造天地的主，沒有選擇出生在金碧輝煌的皇宮，而是降生在尋常百姓最容易親近的地方，提醒我們祂來到世上，是為了貼近每一個平凡人的心。',
         ],
         scripture: {
-          reference: '路加福音 2:6–7',
-          paraphrase: '他們在那裡的時候，馬利亞的產期到了，就生了頭胎的兒子，用布包起來，放在馬槽裡，因為客店裡沒有地方。',
+          reference: '路加福音 2:6–7（參 2:1–7）',
+          paraphrase: '「他們在那裡的時候，馬利亞的產期到了，就生了頭胎的兒子，用布包起來，放在馬槽裡，因為客店裡沒有地方。」',
         },
         historicalNote: '聖經原文明確記載嬰孩耶穌被放在「馬槽」中；至於木造馬廄、牛驢相伴等畫面，則屬於歷代藝術家為呈現當時簡樸環境所作的溫馨詮釋。',
       },
@@ -157,8 +157,8 @@ export const CONTENT: Record<Lang, SiteStrings> = {
           '接著，天空中出現一大隊天軍，一同讚美神，宣告至高之處的榮耀歸於神，在地上平安歸於祂所喜悅的人。這個好消息，不是留給權貴的專利，而是獻給每一個渴望平安的人。',
         ],
         scripture: {
-          reference: '路加福音 2:10–14',
-          paraphrase: '那天使對他們說：「不要懼怕！我報給你們大喜的信息，是關乎萬民的；因今天在大衛的城裡，為你們生了救主，就是主基督。你們要看見一個嬰孩，包著布，臥在馬槽裡，那就是記號了。」忽然，有一大隊天兵同那天使讚美神說：「在至高之處榮耀歸與神！在地上平安歸與他所喜悅的人！」',
+          reference: '路加福音 2:10–11、14（參 2:8–14）',
+          paraphrase: '「那天使對他們說：『不要懼怕！我報給你們大喜的信息，是關乎萬民的；因今天在大衛的城裡，為你們生了救主，就是主基督。』……『在至高之處榮耀歸與神！在地上平安歸與他所喜悅的人！』」',
         },
       },
       {
@@ -181,8 +181,8 @@ export const CONTENT: Record<Lang, SiteStrings> = {
               '親眼見證之後，牧羊人滿心歡喜地把天使所說的話傳開，並一邊回去一邊讚美神。馬利亞則把這一切細細記在心裡，反覆思量。',
             ],
             scripture: {
-              reference: '路加福音 2:16–20',
-              paraphrase: '他們急忙去了，就尋見馬利亞和約瑟，又有那嬰孩臥在馬槽裡。既然看見，就把天使論這孩子的話傳開了。凡聽見的，就詫異牧羊之人對他們所說的話。馬利亞卻把這一切的事存在心裡，反復思想。牧羊的人回去了，因所聽見所看見的一切事，正如天使向他們所說的，就歸榮耀與神，讚美他。',
+              reference: '路加福音 2:16、20（參 2:15–20）',
+              paraphrase: '「他們急忙去了，就尋見馬利亞和約瑟，又有那嬰孩臥在馬槽裡。……牧羊的人回去了，因所聽見所看見的一切事，正如天使向他們所說的，就歸榮耀與神，讚美他。」',
             },
           },
           {
@@ -197,8 +197,8 @@ export const CONTENT: Record<Lang, SiteStrings> = {
               '這時候，耶穌已經是一位「小孩子」，並與母親馬利亞住在「房子」裡，而非降生當晚的馬槽。博士們滿心歡喜地進屋俯伏敬拜，並打開寶盒，獻上黃金、乳香和沒藥作為尊貴的禮物。',
             ],
             scripture: {
-              reference: '馬太福音 2:9–11',
-              paraphrase: '他們聽見王的話，就去了。在東方所看見的那星，忽然在他們前頭行，直行到小孩子的地方，就在上頭停住了。他們看見那星，就大大的歡喜；進了房子，看見小孩子和他母親馬利亞，就俯伏拜那小孩子，揭開寶盒，拿黃金、乳香、沒藥為禮物獻給他。',
+              reference: '馬太福音 2:10–11（參 2:1–12）',
+              paraphrase: '「他們看見那星，就大大地歡喜；進了房子，看見小孩子和他母親馬利亞，就俯伏拜那小孩子，揭開寶盒，拿黃金、乳香、沒藥為禮物獻給他。」',
             },
             historicalNote: '聖經小知識：馬太福音沒有說明博士的確實人數，傳統常繪作「三位」，是源於他們獻上的三樣禮物（黃金、乳香、沒藥）；且他們的來訪是獨立於降生當晚的較後事件。',
           },
@@ -235,7 +235,7 @@ export const CONTENT: Record<Lang, SiteStrings> = {
         ],
         scripture: {
           reference: '約翰福音 3:16 · 馬太福音 1:21',
-          paraphrase: '「神愛世人，甚至將他的獨生子賜給他們，叫一切信他的，不至滅亡，反得永生。」（約翰福音 3:16）\n「他將要生一個兒子，你要給他起名叫耶穌，因他要將自己的百姓從罪惡裡救出來。」（馬太福音 1:21）',
+          paraphrase: '「神愛世人，甚至將他的獨生子賜給他們，叫一切信他的，不致滅亡，反得永生。」（約 3:16）\n「她將要生一個兒子，你要給他起名叫耶穌，因他要將自己的百姓從罪惡裡救出來。」（太 1:21）',
         },
       },
     ],
@@ -276,7 +276,7 @@ export const CONTENT: Record<Lang, SiteStrings> = {
     sharing: {
       title: '分享這份聖誕禮物給親友',
       subtitle: '把動態聖誕賀卡與故事連結一起發送到 WhatsApp 或 WeChat，送上一份窩心的聖誕祝福。',
-      cardPreviewTitle: '動態聖誕賀卡預覽（9 秒循環）',
+      cardPreviewTitle: '動態聖誕賀卡預覽（2 秒精簡循環）',
       cardFallbackAlt: '動態聖誕福音賀卡',
       cardFormatLabel: '選擇賀卡格式',
       downloadGif: '下載 GIF 賀卡',
@@ -483,7 +483,7 @@ export const CONTENT: Record<Lang, SiteStrings> = {
     sharing: {
       title: 'Share This Christmas Gift',
       subtitle: 'Send the animated Christmas card together with the clickable story link on WhatsApp or WeChat.',
-      cardPreviewTitle: 'Animated greeting card preview (9s loop)',
+      cardPreviewTitle: 'Animated greeting card preview (2s loop)',
       cardFallbackAlt: 'Animated Christmas greeting card',
       cardFormatLabel: 'Choose card format',
       downloadGif: 'Download GIF card',
