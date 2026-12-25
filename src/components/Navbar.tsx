@@ -9,6 +9,7 @@ interface NavbarProps {
   onToggleMusic: () => void;
   scrollProgress: number;
   strings: SiteStrings;
+  showShareNav?: boolean;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -18,6 +19,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onToggleMusic,
   scrollProgress,
   strings,
+  showShareNav = false,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -32,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navLinks = [
     ...strings.chapters.map((ch) => ({ id: ch.id, label: ch.title })),
     { id: 'chapter-6', label: strings.conclusion.title },
-    { id: 'share-hub', label: strings.navShare },
+    ...(showShareNav ? [{ id: 'share-hub', label: strings.navShare }] : []),
   ];
 
   const handleNavClick = (id: string) => {
@@ -76,13 +78,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               {strings.navGift}
             </button>
-            <button
-              type="button"
-              onClick={() => handleNavClick('share-hub')}
-              className="type-sm whitespace-nowrap text-gold-100/85 transition-colors duration-200 ease-out hover:text-gold-300"
-            >
-              {strings.navShare}
-            </button>
+            {showShareNav && (
+              <button
+                type="button"
+                onClick={() => handleNavClick('share-hub')}
+                className="type-sm whitespace-nowrap text-gold-100/85 transition-colors duration-200 ease-out hover:text-gold-300"
+              >
+                {strings.navShare}
+              </button>
+            )}
           </nav>
 
           {/* Subtle audio toggle */}

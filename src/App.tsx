@@ -13,6 +13,10 @@ export const App: React.FC = () => {
   const [lang, setLang] = useState<Lang>('zh');
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [showShareTools] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('share') === '1';
+  });
 
   const strings = CONTENT[lang];
 
@@ -56,6 +60,7 @@ export const App: React.FC = () => {
         onToggleMusic={handleToggleMusic}
         scrollProgress={scrollProgress}
         strings={strings}
+        showShareNav={showShareTools}
       />
 
       <main>
@@ -67,7 +72,7 @@ export const App: React.FC = () => {
 
         <GiftConclusion strings={strings} />
 
-        <SharingHub lang={lang} strings={strings} />
+        {showShareTools && <SharingHub lang={lang} strings={strings} />}
       </main>
 
       <Footer strings={strings} />
