@@ -2,11 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-night: #070e1f;
+  --bg-surface: #0d1830;
+  --bg-elevated: #132140;
+  --text-primary: #f8f1e1;
+  --text-muted: #c8bc9f;
+  --accent-gold: #e6b85c;
+  --accent-gold-hover: #d49b38;
+  --border-hairline: rgba(230, 184, 92, 0.18);
+  --text-heading: clamp(1.75rem, 3.2vw, 2.5rem);
+  --text-body: 1.0625rem;
+  --text-sm: 0.875rem;
+}
+
 @layer base {
   html {
-    background-color: #050914;
-    color: #fef7e0;
+    background-color: var(--bg-night);
+    color: var(--text-primary);
     font-family: "Noto Sans TC", "Noto Sans CJK TC", "Noto Sans CJK HK", system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
   }
 
   h1, h2, h3, .font-story {
@@ -14,14 +29,47 @@
   }
 }
 
-.golden-glow {
-  box-shadow: 0 0 40px rgba(234, 179, 75, 0.14), 0 18px 50px rgba(3, 7, 18, 0.72);
+@layer utilities {
+  .type-heading {
+    font-size: var(--text-heading);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .type-body {
+    font-size: var(--text-body);
+    line-height: 1.85;
+  }
+
+  .type-sm {
+    font-size: var(--text-sm);
+    line-height: 1.65;
+  }
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0.92;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: heroReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-enter-delay {
+  animation: heroReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .story-reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .story-reveal.is-visible {
@@ -32,6 +80,10 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .hero-enter,
+  .hero-enter-delay {
+    animation: none !important;
   }
   .story-reveal {
     opacity: 1 !important;

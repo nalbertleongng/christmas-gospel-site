@@ -46,12 +46,12 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-gradient-to-b from-midnight-950 via-midnight-900 to-midnight-950 text-gold-100">
+    <div className="relative min-h-screen overflow-x-hidden bg-midnight-950 text-gold-100">
       <StarrySkyCanvas />
 
       <Navbar
         lang={lang}
-        onToggleLang={() => setLang((prev) => (prev === 'zh' ? 'en' : 'zh'))}
+        onSelectLang={setLang}
         musicPlaying={musicPlaying}
         onToggleMusic={handleToggleMusic}
         scrollProgress={scrollProgress}
@@ -61,17 +61,12 @@ export const App: React.FC = () => {
       <main>
         <HeroSection strings={strings} />
 
-        {/* Chapters 1 to 5 */}
-        <div className="divide-y divide-gold-300/10">
-          {strings.chapters.map((chapter) => (
-            <StoryChapter key={chapter.id} chapter={chapter} strings={strings} />
-          ))}
-        </div>
+        {strings.chapters.map((chapter) => (
+          <StoryChapter key={chapter.id} chapter={chapter} strings={strings} />
+        ))}
 
-        {/* Chapter 6: Warm Conclusion & Optional Invitation */}
         <GiftConclusion strings={strings} />
 
-        {/* Animated Card Downloads, WhatsApp/WeChat Sharing & QR Code */}
         <SharingHub lang={lang} strings={strings} />
       </main>
 

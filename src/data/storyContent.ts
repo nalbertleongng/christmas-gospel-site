@@ -3,12 +3,11 @@ export type Lang = 'zh' | 'en';
 export interface BibleQuote {
   reference: string;
   paraphrase: string;
-  note?: string;
 }
 
 export interface SubScene {
   id: string;
-  label: string;
+  meta: string;
   title: string;
   imageWebp: string;
   imageJpg: string;
@@ -19,20 +18,17 @@ export interface SubScene {
 }
 
 export interface GospelPillar {
-  icon: 'heart' | 'sun' | 'shield' | 'infinity';
   title: string;
   description: string;
 }
 
 export interface ChapterData {
   id: string;
-  number: string;
-  eyebrow: string;
   title: string;
   subtitle: string;
-  imageWebp: string;
-  imageJpg: string;
-  imageAlt: string;
+  imageWebp?: string;
+  imageJpg?: string;
+  imageAlt?: string;
   paragraphs: string[];
   scripture?: BibleQuote;
   historicalNote?: string;
@@ -42,23 +38,21 @@ export interface ChapterData {
 
 export interface SiteStrings {
   brandTitle: string;
-  brandSubtitle: string;
-  navChapters: string;
+  navStory: string;
+  navGift: string;
   navShare: string;
+  navChapters: string;
   musicOn: string;
   musicOff: string;
-  heroBadge: string;
   heroTitle: string;
   heroSubtitle: string;
   heroPrimaryCta: string;
-  heroSecondaryCta: string;
-  scrollHint: string;
   scriptureLabel: string;
   paraphraseDisclaimer: string;
   chapters: ChapterData[];
   conclusion: {
-    eyebrow: string;
     title: string;
+    imageAlt: string;
     featuredLines: string[];
     featuredEmphasis: string;
     closingParagraphs: string[];
@@ -71,11 +65,11 @@ export interface SiteStrings {
     noPressureNote: string;
   };
   sharing: {
-    eyebrow: string;
     title: string;
     subtitle: string;
     cardPreviewTitle: string;
-    cardPreviewNote: string;
+    cardFallbackAlt: string;
+    cardFormatLabel: string;
     downloadGif: string;
     downloadMp4: string;
     downloadWebp: string;
@@ -83,7 +77,6 @@ export interface SiteStrings {
     whatsappTipBody: string;
     messageSectionTitle: string;
     urlLabel: string;
-    urlHint: string;
     copyMessageBtn: string;
     copiedMsg: string;
     copyUrlBtn: string;
@@ -92,6 +85,7 @@ export interface SiteStrings {
     whatsappDirectBtn: string;
     qrTitle: string;
     qrSubtitle: string;
+    qrAlt: string;
     downloadQrBtn: string;
     ogTitle: string;
     ogSubtitle: string;
@@ -109,48 +103,40 @@ export interface SiteStrings {
 export const CONTENT: Record<Lang, SiteStrings> = {
   zh: {
     brandTitle: '最珍貴的禮物',
-    brandSubtitle: '聖誕福音互動繪本',
-    navChapters: '故事章節',
-    navShare: '分享聖誕卡',
-    musicOn: '音樂開啟',
+    navStory: '故事',
+    navGift: '禮物',
+    navShare: '分享',
+    navChapters: '章節',
+    musicOn: '停止音樂',
     musicOff: '背景音樂',
-    heroBadge: '獻給親友的聖誕繪本故事',
     heroTitle: '最珍貴的禮物',
-    heroSubtitle: '在繁星閃爍的伯利恆夜空下，重新發現二千多年前那份改變世界、充滿愛與盼望的聖誕故事。',
-    heroPrimaryCta: '翻開第一章',
-    heroSecondaryCta: '下載及分享聖誕卡',
-    scrollHint: '向下滑動，靜心細閱',
+    heroSubtitle: '在伯利恆繁星閃爍的夜空下，細讀二千多年前那份充滿愛與盼望的聖誕故事。',
+    heroPrimaryCta: '翻開故事',
     scriptureLabel: '和合本聖經',
     paraphraseDisclaimer: '以上經文引自《和合本聖經》（繁體，公有領域）。',
     chapters: [
       {
         id: 'chapter-1',
-        number: '01',
-        eyebrow: '第一章 · Chapter 1',
         title: '盼望之夜',
         subtitle: '在燈飾與禮物以外，聖誕節還有一個更深的故事',
-        imageWebp: './images/ch1-bethlehem.webp',
-        imageJpg: './images/ch1-bethlehem.jpg',
         imageAlt: '深藍星空與金色星光照耀下的伯利恆石屋小城',
         paragraphs: [
           '每逢十二月，香港的大街小巷都掛滿璀璨的聖誕燈飾，商場響起輕快的歌聲，大家忙著挑選禮物、約親友聚餐。熱鬧和歡聚固然美好，但當夜深人靜的時候，你會否也曾好奇：聖誕節最初是從哪裡開始的？',
-          '二千多年前，在遙遠猶大山地的一座小城——伯利恆，沒有華麗的霓虹燈，也沒有喧鬧的派對。那是一個看似平凡、靜謐的夜晚，無數繁星在深藍的夜空中靜靜閃耀。',
+          '二千多年前，在遙遠猶大山地的一座小城伯利恆，沒有華麗的霓虹燈，也沒有喧鬧的派對。那是一個看似平凡、靜謐的夜晚，無數繁星在深藍的夜空中靜靜閃耀。',
           '然而，就在那個寂靜的夜晚，一份超越禮物盒與節日裝飾、能夠真正安撫人心的盼望，悄悄來到了人間。',
         ],
       },
       {
         id: 'chapter-2',
-        number: '02',
-        eyebrow: '第二章 · Chapter 2',
         title: '耶穌降生',
         subtitle: '最尊貴的生命，誕生在最謙卑的地方',
         imageWebp: './images/ch2-manger.webp',
         imageJpg: './images/ch2-manger.jpg',
         imageAlt: '馬利亞與約瑟在溫暖的木馬槽旁溫柔凝望剛降生的嬰孩耶穌',
         paragraphs: [
-          '當時羅馬帝國頒布命令，要求各地居民返回原籍辦理戶口登記。約瑟便帶著身懷六甲的未婚妻馬利亞，長途跋涉從拿撒勒來到大衛的城——伯利恆。',
+          '當時羅馬帝國頒布命令，要求各地居民返回原籍辦理戶口登記。約瑟便帶著身懷六甲的未婚妻馬利亞，長途跋涉從拿撒勒來到大衛的城伯利恆。',
           '他們抵達時，城裡早已擠滿了歸鄉的人，連客店也沒有多餘的房間。就在那段日子，馬利亞生產的時刻到了。她生下頭胎兒子，用柔軟的布包好，輕輕放在飼養牲畜用的馬槽裡。',
-          '創造天地的主，沒有選擇出生在金碧輝煌的皇宮，而是降生在尋常百姓最容易親近的地方——提醒我們，祂來到世上，是為了貼近每一個平凡人的心。',
+          '創造天地的主，沒有選擇出生在金碧輝煌的皇宮，而是降生在尋常百姓最容易親近的地方，提醒我們祂來到世上，是為了貼近每一個平凡人的心。',
         ],
         scripture: {
           reference: '路加福音 2:6–7',
@@ -160,8 +146,6 @@ export const CONTENT: Record<Lang, SiteStrings> = {
       },
       {
         id: 'chapter-3',
-        number: '03',
-        eyebrow: '第三章 · Chapter 3',
         title: '天使的好消息',
         subtitle: '這份大喜的信息，是為世上所有人預備的',
         imageWebp: './images/ch3-angels.webp',
@@ -179,20 +163,15 @@ export const CONTENT: Record<Lang, SiteStrings> = {
       },
       {
         id: 'chapter-4',
-        number: '04',
-        eyebrow: '第四章 · Chapter 4',
         title: '牧羊人與東方博士',
         subtitle: '兩段不同的旅程，同樣的敬拜與尋求',
-        imageWebp: './images/ch4-shepherds.webp',
-        imageJpg: './images/ch4-shepherds.jpg',
-        imageAlt: '牧羊人來到馬槽前探望嬰孩耶穌',
         paragraphs: [
-          '在不少聖誕畫作與佈置裡，牧羊人和東方博士常常同框出現。不過，如果細心閱讀聖經，我們會發現這其實是發生在兩個不同時間點的動人故事——一位是當晚就在近處的平凡牧人，另一群則是後來遠道而來的智者。',
+          '在不少聖誕畫作與佈置裡，牧羊人和東方博士常常同框出現。不過，如果細心閱讀聖經，我們會發現這其實是發生在兩個不同時間點的動人故事：一位是當晚就在近處的平凡牧人，另一群則是後來遠道而來的智者。',
         ],
         subScenes: [
           {
             id: 'shepherds',
-            label: '事件一 · 降生當晚',
+            meta: '降生當晚',
             title: '牧羊人急忙前來探望',
             imageWebp: './images/ch4-shepherds.webp',
             imageJpg: './images/ch4-shepherds.jpg',
@@ -208,7 +187,7 @@ export const CONTENT: Record<Lang, SiteStrings> = {
           },
           {
             id: 'wisemen',
-            label: '事件二 · 較後時期（獨立事件）',
+            meta: '較後時期，獨立事件',
             title: '東方博士追隨星光遠道而來',
             imageWebp: './images/ch4-wisemen.webp',
             imageJpg: './images/ch4-wisemen.jpg',
@@ -227,8 +206,6 @@ export const CONTENT: Record<Lang, SiteStrings> = {
       },
       {
         id: 'chapter-5',
-        number: '05',
-        eyebrow: '第五章 · Chapter 5',
         title: '耶穌為何而來',
         subtitle: '馬槽只是開始，背後是神對你我最深的愛',
         imageWebp: './images/ch5-hope.webp',
@@ -236,28 +213,24 @@ export const CONTENT: Record<Lang, SiteStrings> = {
         imageAlt: '一道溫暖的金色星光照亮橄欖樹林間蜿蜒的石徑，遠方泛起黎明盼望的光輝',
         paragraphs: [
           '或許你會問：耶穌降生在二千年前，跟我今天的生活有什麼關係呢？其實，我們每個人在人生路上，都曾遇過疲憊、迷失、遺憾，或是難以言喻的孤單。我們都渴望被真誠地愛著，也渴望內心有真正的平安。',
-          '聖經告訴我們，耶穌來到世界，正是為了回應人心最深的需要。祂的名字「耶穌」，意思就是「救主」——祂不是高高在上地批判我們，而是親自走進人類的軟弱與掙扎之中，把神無條件的愛、寬恕與新的生命帶給我們。',
+          '聖經告訴我們，耶穌來到世界，正是為了回應人心最深的需要。祂的名字「耶穌」，意思就是「救主」。祂不是高高在上地批判我們，而是親自走進人類的軟弱與掙扎之中，把神無條件的愛、寬恕與新的生命帶給我們。',
         ],
         pillars: [
           {
-            icon: 'heart',
             title: '神對世人無條件的愛',
             description: '神並沒有遺忘這個忙碌而紛亂的世界。祂親自賜下自己的獨生子，向每一個人證明：你的生命在祂眼中極其寶貴。',
           },
           {
-            icon: 'sun',
             title: '困境中的真實盼望',
             description: '就像星光劃破漆黑的夜空，耶穌的同在提醒我們，即使身處低谷與不確定的日子，我們從來不是孤單前行。',
           },
           {
-            icon: 'shield',
             title: '寬恕與生命的更新',
             description: '人人都會有犯錯與無力的時候。耶穌來，是要赦免我們的過犯，修復我們與神、與自己之間的關係，帶來釋放與自由。',
           },
           {
-            icon: 'infinity',
             title: '永恆生命的禮物',
-            description: '透過相信耶穌基督，神白白賜下一份不會褪色、也不會被時間奪走的禮物——與祂同在的豐盛與永恆生命。',
+            description: '透過相信耶穌基督，神白白賜下一份不會褪色、也不會被時間奪走的禮物，就是與祂同在的豐盛與永恆生命。',
           },
         ],
         scripture: {
@@ -267,8 +240,8 @@ export const CONTENT: Record<Lang, SiteStrings> = {
       },
     ],
     conclusion: {
-      eyebrow: '第六章 · Chapter 6',
       title: '一份送給你的禮物',
+      imageAlt: '窗邊燭光與繫上紅色絲帶的聖誕禮物，窗外是閃耀星光的伯利恆夜空',
       featuredLines: [
         '聖誕節最珍貴的禮物，',
         '不是放在聖誕樹下的禮物，',
@@ -301,84 +274,76 @@ export const CONTENT: Record<Lang, SiteStrings> = {
       noPressureNote: '你完全不需要在此刻作任何決定或填寫任何資料。願你今天心裡溫暖平安。',
     },
     sharing: {
-      eyebrow: '把這份溫暖傳開 · Share The Gift',
       title: '分享這份聖誕禮物給親友',
       subtitle: '把動態聖誕賀卡與故事連結一起發送到 WhatsApp 或 WeChat，送上一份窩心的聖誕祝福。',
-      cardPreviewTitle: '動態聖誕賀卡預覽（9 秒無縫循環）',
-      cardPreviewNote: '支援 GIF、MP4 及 WebP 格式下載，專為手機傳送優化。',
-      downloadGif: '下載動態 GIF',
+      cardPreviewTitle: '動態聖誕賀卡預覽（9 秒循環）',
+      cardFallbackAlt: '動態聖誕福音賀卡',
+      cardFormatLabel: '選擇賀卡格式',
+      downloadGif: '下載 GIF 賀卡',
       downloadMp4: '下載 MP4 短片',
       downloadWebp: '下載 WebP 動圖',
       whatsappTipTitle: 'WhatsApp / WeChat 分享小貼士',
-      whatsappTipBody: '由於 WhatsApp 與 WeChat 中的 GIF 動圖本身無法直接點擊跳轉連結，建議先下載動態賀卡傳送給親友，再緊貼複製下方的「祝福訊息（含可點擊網址）」一同發送，對方就能邊欣賞動畫、邊一按打開完整聖誕故事！',
-      messageSectionTitle: '一鍵複製 WhatsApp / WeChat 祝福訊息',
-      urlLabel: '網站分享連結（部署後會自動套用正式網址，亦可手動修改測試）',
-      urlHint: '點擊下方按鈕即可複製含可點擊網址的完整祝福訊息。',
+      whatsappTipBody: '由於 WhatsApp 與 WeChat 中的 GIF 動圖本身無法直接點擊跳轉連結，建議先下載動態賀卡傳送給親友，再緊貼複製下方的「祝福訊息（含可點擊網址）」一同發送，對方就能邊欣賞動畫、邊一按打開完整聖誕故事。',
+      messageSectionTitle: '一鍵複製祝福訊息',
+      urlLabel: '網站分享連結',
       copyMessageBtn: '複製完整祝福訊息',
-      copiedMsg: '已複製祝福訊息！',
+      copiedMsg: '已複製祝福訊息',
       copyUrlBtn: '只複製網站連結',
-      copiedUrl: '已複製網站連結！',
-      nativeShareBtn: '使用手機原生分享',
-      whatsappDirectBtn: '直接開啟 WhatsApp 分享',
+      copiedUrl: '已複製連結',
+      nativeShareBtn: '使用系統分享',
+      whatsappDirectBtn: '開啟 WhatsApp 分享',
       qrTitle: '掃描 QR Code 打開故事',
-      qrSubtitle: '適合列印在聖誕卡、聚會單張，或直接讓身邊朋友掃描閱讀。',
+      qrSubtitle: '適合列印在聖誕卡、聚會單張，或讓身邊朋友掃描閱讀。',
+      qrAlt: '開啟「最珍貴的禮物」聖誕故事網頁的 QR Code',
       downloadQrBtn: '下載高清 QR Code',
       ogTitle: '社交平台連結預覽效果',
-      ogSubtitle: '發送網址到 WhatsApp、WeChat 或 Facebook 時會呈現的專屬卡片預覽：',
+      ogSubtitle: '發送網址到 WhatsApp、WeChat 或 Facebook 時呈現的專屬卡片預覽：',
       ogCardTitle: '一份送給你的聖誕禮物 🎁',
       ogCardDesc: '今年想送你一份特別的聖誕禮物 ❤️ 這是一個關於愛、希望與耶穌降生的溫暖繪本故事。',
     },
     footer: {
       blessing: '願平安、喜樂與愛，在這個聖誕節充滿你的家。',
       accuracyTitle: '聖經忠實性與版權說明',
-      accuracyText: '本故事忠實依據新約聖經《路加福音》1–2 章、《馬太福音》1–2 章及《約翰福音》3:16 編寫，清晰區分聖經史實與藝術詮釋（例如牧羊人與東方博士之探訪屬不同時期事件）。頁面中之中文經文均引自《和合本聖經》（繁體，公有領域）。',
-      copyright: 'The Greatest Gift — A Christmas Story · 最珍貴的禮物',
+      accuracyText: '本故事忠實依據新約聖經《路加福音》1 至 2 章、《馬太福音》1 至 2 章及《約翰福音》3:16 編寫，清晰區分聖經史實與藝術詮釋（例如牧羊人與東方博士之探訪屬不同時期事件）。頁面中之中文經文均引自《和合本聖經》（繁體，公有領域）。',
+      copyright: '最珍貴的禮物 · The Greatest Gift',
     },
   },
   en: {
     brandTitle: 'The Greatest Gift',
-    brandSubtitle: 'An Interactive Christmas Story',
+    navStory: 'Story',
+    navGift: 'The Gift',
+    navShare: 'Share',
     navChapters: 'Chapters',
-    navShare: 'Share Card',
-    musicOn: 'Music On',
-    musicOff: 'Soft Music',
-    heroBadge: 'An Interactive Illustrated Christmas Story',
+    musicOn: 'Pause music',
+    musicOff: 'Soft music',
     heroTitle: 'The Greatest Gift',
-    heroSubtitle: 'Beneath the quiet starry sky of Bethlehem, rediscover the timeless story of love, hope, and the birth of Jesus Christ.',
-    heroPrimaryCta: 'Begin Chapter 1',
-    heroSecondaryCta: 'Share Greeting Card',
-    scrollHint: 'Scroll gently to read',
+    heroSubtitle: 'Beneath the starry sky of Bethlehem, rediscover the quiet story of love, hope, and the birth of Jesus.',
+    heroPrimaryCta: 'Read the story',
     scriptureLabel: 'Biblical Account (Paraphrase)',
     paraphraseDisclaimer: 'Original modern-language paraphrase faithful to Scripture, respecting Bible translation copyrights.',
     chapters: [
       {
         id: 'chapter-1',
-        number: '01',
-        eyebrow: 'Chapter 1 · 第一章',
         title: 'A Night of Hope',
         subtitle: 'More than presents, lights, and celebrations',
-        imageWebp: './images/ch1-bethlehem.webp',
-        imageJpg: './images/ch1-bethlehem.jpg',
         imageAlt: 'Ancient Bethlehem village glowing softly under a deep midnight starry sky and radiant star',
         paragraphs: [
-          'Every December, streets glow with festive lights, music fills the air, and families gather to exchange gifts. Those moments of warmth and celebration are wonderful—yet in the quiet hours of the night, have you ever wondered where Christmas truly began?',
+          'Every December, streets glow with festive lights, music fills the air, and families gather to exchange gifts. Those moments of warmth and celebration are wonderful, yet in the quiet hours of the night, have you ever wondered where Christmas truly began?',
           'More than two thousand years ago, in the small hillside town of Bethlehem, there were no dazzling city lights or crowded shopping streets. It was a still, ordinary night beneath a vast midnight sky filled with stars.',
           'Yet on that quiet night, a hope far deeper than wrapped presents or seasonal decorations entered the world.',
         ],
       },
       {
         id: 'chapter-2',
-        number: '02',
-        eyebrow: 'Chapter 2 · 第二章',
         title: 'The Birth of Jesus',
         subtitle: 'The greatest King arrived in the humblest place',
         imageWebp: './images/ch2-manger.webp',
         imageJpg: './images/ch2-manger.jpg',
         imageAlt: 'Mary and Joseph gazing tenderly at baby Jesus resting in a softly glowing wooden manger',
         paragraphs: [
-          'When a Roman census required everyone to return to their ancestral town, Joseph traveled from Nazareth to Bethlehem—the town of David—with Mary, who was expecting a child.',
+          'When a Roman census required everyone to return to their ancestral town, Joseph traveled from Nazareth to Bethlehem, the town of David, with Mary, who was expecting a child.',
           'The town was crowded with travelers, and there was no guest room available for them. While they were there, the time came for the baby to be born. Mary gave birth to her firstborn son, wrapped him snugly in strips of cloth, and laid him gently in a manger.',
-          'He did not arrive in a marble palace guarded by soldiers. He came into a humble place anyone could approach—showing that God came near to ordinary people.',
+          'He did not arrive in a marble palace guarded by soldiers. He came into a humble place anyone could approach, showing that God came near to ordinary people.',
         ],
         scripture: {
           reference: 'Luke 2:1–7',
@@ -388,39 +353,32 @@ export const CONTENT: Record<Lang, SiteStrings> = {
       },
       {
         id: 'chapter-3',
-        number: '03',
-        eyebrow: 'Chapter 3 · 第三章',
         title: "The Angels' Good News",
         subtitle: 'Great joy announced for all people',
         imageWebp: './images/ch3-angels.webp',
         imageJpg: './images/ch3-angels.jpg',
         imageAlt: 'Shepherds on the hills near Bethlehem looking up in awe as radiant golden angels illuminate the night sky',
         paragraphs: [
-          'Out in the fields nearby, shepherds were keeping watch over their flocks through the cool night. In that era, shepherds were humble, overlooked workers—rarely the first to hear royal news.',
-          'Suddenly, the night sky shone with radiant glory and an angel of the Lord appeared. Though they were startled at first, the angel reassured them: "Do not be afraid. I bring you good news of great joy for all people—today in the town of David, a Savior has been born to you; He is Christ the Lord."',
-          'Then a vast company of heavenly angels filled the sky, praising God and proclaiming peace on earth. This good news was never reserved for the powerful—it was given for everyone.',
+          'Out in the fields nearby, shepherds were keeping watch over their flocks through the cool night. In that era, shepherds were humble, overlooked workers, rarely the first to hear royal news.',
+          'Suddenly, the night sky shone with radiant glory and an angel of the Lord appeared. Though they were startled at first, the angel reassured them: "Do not be afraid. I bring you good news of great joy for all people: today in the town of David, a Savior has been born to you; He is Christ the Lord."',
+          'Then a vast company of heavenly angels filled the sky, praising God and proclaiming peace on earth. This good news was never reserved for the powerful; it was given for everyone.',
         ],
         scripture: {
           reference: 'Luke 2:8–14',
-          paraphrase: 'An angel appeared to shepherds in the fields, telling them not to be afraid because a Savior—Christ the Lord—had been born that day in Bethlehem, followed by a heavenly host praising God and declaring peace on earth.',
+          paraphrase: 'An angel appeared to shepherds in the fields, telling them not to be afraid because a Savior, Christ the Lord, had been born that day in Bethlehem, followed by a heavenly host praising God and declaring peace on earth.',
         },
       },
       {
         id: 'chapter-4',
-        number: '04',
-        eyebrow: 'Chapter 4 · 第四章',
         title: 'The Shepherds and the Wise Men',
         subtitle: 'Two distinct journeys, one shared wonder',
-        imageWebp: './images/ch4-shepherds.webp',
-        imageJpg: './images/ch4-shepherds.jpg',
-        imageAlt: 'Shepherds kneeling warmly beside the manger to see baby Jesus',
         paragraphs: [
           'Traditional Christmas scenes often picture the shepherds and the wise men standing side by side at the manger. Reading the Gospels carefully, however, reveals two separate visits that took place at different times.',
         ],
         subScenes: [
           {
             id: 'shepherds',
-            label: 'Event 1 · The Night of His Birth',
+            meta: 'The night of His birth',
             title: 'The Shepherds Hurry to the Manger',
             imageWebp: './images/ch4-shepherds.webp',
             imageJpg: './images/ch4-shepherds.jpg',
@@ -436,29 +394,27 @@ export const CONTENT: Record<Lang, SiteStrings> = {
           },
           {
             id: 'wisemen',
-            label: 'Event 2 · A Separate Later Visit',
+            meta: 'A separate later visit',
             title: 'The Wise Men Follow the Star from the East',
             imageWebp: './images/ch4-wisemen.webp',
             imageJpg: './images/ch4-wisemen.jpg',
             imageAlt: 'Wise men traveling on camels across moonlit hills following a bright golden star in the night sky',
             paragraphs: [
               'In the Gospel of Matthew, we read of a separate event that happened later. Wise men (magi) from the East observed a remarkable star and made a long journey to honor the newborn king.',
-              'By the time the star guided them to Bethlehem, Jesus was a young child living with Mary in a house—no longer a newborn in the manger. Entering the house, the wise men bowed in worship and offered gifts of gold, frankincense, and myrrh.',
+              'By the time the star guided them to Bethlehem, Jesus was a young child living with Mary in a house, no longer a newborn in the manger. Entering the house, the wise men bowed in worship and offered gifts of gold, frankincense, and myrrh.',
             ],
             scripture: {
               reference: 'Matthew 2:1–12',
               paraphrase: 'Wise men from the East followed the star until it stopped over the place where the young child was. Entering the house, they saw the child with Mary, bowed in worship, and presented gold, frankincense, and myrrh.',
             },
-            historicalNote: 'Biblical note: Matthew does not state how many wise men came—the tradition of "three" comes from their three gifts—and their visit occurred later in a house, separate from the shepherds on the night of Jesus’ birth.',
+            historicalNote: 'Biblical note: Matthew does not state how many wise men came; the tradition of "three" comes from their three gifts, and their visit occurred later in a house, separate from the shepherds on the night of Jesus’ birth.',
           },
         ],
       },
       {
         id: 'chapter-5',
-        number: '05',
-        eyebrow: 'Chapter 5 · 第五章',
         title: 'Why Jesus Came',
-        subtitle: 'The manger was the beginning of God’s greatest love story',
+        subtitle: "The manger was the beginning of God's greatest love story",
         imageWebp: './images/ch5-hope.webp',
         imageJpg: './images/ch5-hope.jpg',
         imageAlt: 'Golden starlight shining down a peaceful stone path through olive trees toward a luminous dawn horizon',
@@ -468,24 +424,20 @@ export const CONTENT: Record<Lang, SiteStrings> = {
         ],
         pillars: [
           {
-            icon: 'heart',
             title: "God's Love for Humanity",
             description: 'God never forgot this busy, hurting world. By sending His Son, He showed that every single person is deeply known and cherished.',
           },
           {
-            icon: 'sun',
             title: 'Hope in Difficult Times',
             description: 'Like starlight breaking through the darkest night, Jesus reminds us that even in hard or uncertain seasons, we never walk alone.',
           },
           {
-            icon: 'shield',
-            title: 'Forgiveness & Salvation',
+            title: 'Forgiveness and Salvation',
             description: 'We all fall short and carry burdens we cannot fix alone. Jesus came to forgive, heal, and restore our relationship with God.',
           },
           {
-            icon: 'infinity',
             title: 'The Gift of Eternal Life',
-            description: 'Through faith in Jesus Christ, God freely offers a gift that never fades—abundant, eternal life with Him.',
+            description: 'Through faith in Jesus Christ, God freely offers a gift that never fades: abundant, eternal life with Him.',
           },
         ],
         scripture: {
@@ -495,8 +447,8 @@ export const CONTENT: Record<Lang, SiteStrings> = {
       },
     ],
     conclusion: {
-      eyebrow: 'Chapter 6 · 第六章',
       title: 'A Gift for You',
+      imageAlt: 'A wrapped Christmas gift with a red ribbon beside a glowing candle on a stone windowsill overlooking starry Bethlehem',
       featuredLines: [
         'The most precious gift of Christmas',
         'is not wrapped beneath a tree,',
@@ -505,11 +457,11 @@ export const CONTENT: Record<Lang, SiteStrings> = {
       featuredEmphasis: 'And that love is Jesus Christ.',
       closingParagraphs: [
         'Thank you for taking these quiet moments to walk through this story of starlight, humility, and love. Whatever this year has held for you, may God’s gentle peace rest over your heart and home.',
-        'A true gift can never be earned—it is simply received. Wishing you and your loved ones a warm, peaceful, and hope-filled Christmas.',
+        'A true gift can never be earned; it is simply received. Wishing you and your loved ones a warm, peaceful, and hope-filled Christmas.',
       ],
       learnMoreToggle: 'Curious to learn more about Jesus?',
       learnMoreClose: 'Hide reflection notes',
-      learnMoreIntro: 'No pressure at all—just a few gentle ways to explore further at your own pace:',
+      learnMoreIntro: 'No pressure at all: just a few gentle ways to explore further at your own pace.',
       learnMoreCards: [
         {
           title: 'Read His Story Directly',
@@ -526,41 +478,41 @@ export const CONTENT: Record<Lang, SiteStrings> = {
       ],
       gentlePrayerTitle: 'A Simple Optional Reflection',
       gentlePrayerText: '“Dear God, thank You for reminding me this Christmas that I am loved. If You are real, help me to know Your love, peace, and presence in my life. Amen.”',
-      noPressureNote: 'There is no sign-up, no form, and no obligation—just a warm Christmas blessing for you.',
+      noPressureNote: 'There is no sign-up, no form, and no obligation: just a warm Christmas blessing for you.',
     },
     sharing: {
-      eyebrow: 'Pass The Blessing On · 分享祝福',
       title: 'Share This Christmas Gift',
       subtitle: 'Send the animated Christmas card together with the clickable story link on WhatsApp or WeChat.',
-      cardPreviewTitle: 'Animated Christmas Greeting Card (9s Seamless Loop)',
-      cardPreviewNote: 'Available in GIF, MP4, and WebP formats, optimized for mobile sharing.',
-      downloadGif: 'Download GIF',
-      downloadMp4: 'Download MP4',
-      downloadWebp: 'Download WebP',
-      whatsappTipTitle: 'WhatsApp & WeChat Sharing Tip',
-      whatsappTipBody: 'Animated GIFs cannot hold clickable links inside WhatsApp or WeChat. Download the greeting card to send in chat, then paste the ready-to-copy message below so your friends get both the animation and the clickable link!',
-      messageSectionTitle: 'Ready-to-Copy Greeting Message',
-      urlLabel: 'Website URL (auto-detects live domain once deployed; editable for preview)',
-      urlHint: 'Tap below to copy the full greeting with a clickable URL.',
-      copyMessageBtn: 'Copy Greeting Message',
-      copiedMsg: 'Greeting Copied!',
-      copyUrlBtn: 'Copy Website Link',
-      copiedUrl: 'Link Copied!',
-      nativeShareBtn: 'Share via Device',
+      cardPreviewTitle: 'Animated greeting card preview (9s loop)',
+      cardFallbackAlt: 'Animated Christmas greeting card',
+      cardFormatLabel: 'Choose card format',
+      downloadGif: 'Download GIF card',
+      downloadMp4: 'Download MP4 video',
+      downloadWebp: 'Download WebP animation',
+      whatsappTipTitle: 'WhatsApp & WeChat sharing tip',
+      whatsappTipBody: 'Animated GIFs cannot hold clickable links inside WhatsApp or WeChat. Download the greeting card to send in chat, then paste the ready-to-copy message below so your friends get both the animation and the clickable link.',
+      messageSectionTitle: 'Ready-to-copy greeting message',
+      urlLabel: 'Website URL',
+      copyMessageBtn: 'Copy greeting message',
+      copiedMsg: 'Greeting copied',
+      copyUrlBtn: 'Copy link',
+      copiedUrl: 'Link copied',
+      nativeShareBtn: 'Share via device',
       whatsappDirectBtn: 'Share on WhatsApp',
-      qrTitle: 'Scan QR Code to Open',
+      qrTitle: 'Scan QR code to open',
       qrSubtitle: 'Great for printed Christmas cards, gatherings, or scanning directly from another phone.',
-      downloadQrBtn: 'Download QR Code PNG',
-      ogTitle: 'Link Preview Card',
-      ogSubtitle: 'When you paste your deployed URL into WhatsApp, WeChat, or social media, recipients see:',
+      qrAlt: 'QR code linking to The Greatest Gift Christmas website',
+      downloadQrBtn: 'Download QR code PNG',
+      ogTitle: 'Link preview card',
+      ogSubtitle: 'When you paste your URL into WhatsApp, WeChat, or social media, recipients see:',
       ogCardTitle: '一份送給你的聖誕禮物 🎁',
       ogCardDesc: '今年想送你一份特別的聖誕禮物 ❤️ 這是一個關於愛、希望與耶穌降生的溫暖繪本故事。',
     },
     footer: {
       blessing: 'May peace, warmth, and hope fill your home this Christmas.',
-      accuracyTitle: 'Biblical Accuracy & Copyright Note',
+      accuracyTitle: 'Biblical accuracy and copyright note',
       accuracyText: 'This story faithfully follows Luke 1–2, Matthew 1–2, and John 3:16, clearly distinguishing biblical narrative from artistic tradition (such as the shepherds’ visit and the wise men’s later visit being separate events). Traditional Chinese scripture quotations are taken from the Chinese Union Version (CUV, public domain); English summaries use original paraphrases respecting Bible translation copyrights.',
-      copyright: 'The Greatest Gift — A Christmas Story · 最珍貴的禮物',
+      copyright: 'The Greatest Gift · 最珍貴的禮物',
     },
   },
 };

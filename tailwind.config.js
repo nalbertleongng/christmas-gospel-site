@@ -5,37 +5,23 @@ export default {
     extend: {
       colors: {
         midnight: {
-          950: '#050914',
-          900: '#081024',
-          800: '#0F1B38',
-          700: '#17274E',
+          950: '#070E1F',
+          900: '#0D1830',
+          800: '#132140',
+          700: '#1C2E54',
         },
         gold: {
-          100: '#FEF7E0',
-          200: '#FBE8B0',
-          300: '#F5CE78',
-          400: '#EAB34B',
-          500: '#D4952A',
-          600: '#B07419',
+          100: '#F8F1E1',
+          200: '#EFE1BE',
+          300: '#E6B85C',
+          400: '#D49B38',
+          500: '#B87F24',
         },
-        crimson: {
-          500: '#C94A52',
-          600: '#A83840',
-        },
+        muted: '#C8BC9F',
       },
       fontFamily: {
         serif: ['"Noto Serif TC"', '"Noto Serif CJK TC"', '"Noto Serif CJK HK"', 'Georgia', 'serif'],
         sans: ['"Noto Sans TC"', '"Noto Sans CJK TC"', '"Noto Sans CJK HK"', 'system-ui', '-apple-system', 'sans-serif'],
-      },
-      animation: {
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float-slow': 'floatSlow 6s ease-in-out infinite',
-      },
-      keyframes: {
-        floatSlow: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-8px)' },
-        },
       },
     },
   },

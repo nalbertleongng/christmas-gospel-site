@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronDown, Gift, Sparkles } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { SiteStrings } from '../data/storyContent';
 
 interface HeroSectionProps {
@@ -7,70 +7,55 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ strings }) => {
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
+  const handleStart = () => {
+    const el = document.getElementById('chapter-1');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
     <section
       id="top"
-      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden pt-16"
+      className="relative flex min-h-[100dvh] w-full flex-col justify-end overflow-hidden"
     >
-      {/* Full-screen Opening Illustration */}
+      {/* Full-bleed opening Bethlehem illustration reaching y = 0 */}
       <div className="absolute inset-0 z-0">
         <picture>
           <source srcSet="./images/ch1-bethlehem.webp" type="image/webp" />
           <img
             src="./images/ch1-bethlehem.jpg"
-            alt={strings.chapters[0].imageAlt}
-            className="h-full w-full object-cover object-center scale-[1.02]"
+            alt={strings.chapters[0].imageAlt || strings.heroTitle}
+            className="h-full w-full object-cover object-center"
             fetchPriority="high"
           />
         </picture>
-        {/* Warm midnight cinematic vignette */}
-        <div className="absolute inset-0 bg-gradient-to-b from-midnight-950/65 via-midnight-950/35 to-midnight-950" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_64%_22%,rgba(255,224,132,0.22),transparent_42%)]" />
+        {/* Horizon-only scrim keeps starlight and village luminous */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(to_top,#070E1F_0%,rgba(7,14,31,0.82)_32%,rgba(7,14,31,0.16)_62%,rgba(7,14,31,0.34)_100%)]"
+        />
       </div>
 
-      {/* Hero Foreground */}
-      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center px-5 pb-12 pt-24 text-center sm:pb-16">
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold-300/35 bg-midnight-900/75 px-4 py-1.5 text-xs font-medium tracking-wider text-gold-200 backdrop-blur-md sm:text-sm">
-          <Sparkles className="h-3.5 w-3.5 text-gold-300" aria-hidden="true" />
-          <span>{strings.heroBadge}</span>
-        </div>
+      {/* Monumental lower-horizon display composition */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-14 pt-28 sm:px-8 sm:pb-20">
+        <div className="max-w-3xl">
+          <h1 className="hero-enter font-story text-[clamp(2.75rem,7.5vw,6rem)] font-bold leading-[1.06] tracking-[-0.02em] text-gold-100">
+            {strings.heroTitle}
+          </h1>
 
-        <h1 className="font-story text-4xl font-bold leading-tight tracking-wide text-gold-100 drop-shadow-[0_4px_24px_rgba(5,9,20,0.85)] sm:text-6xl">
-          {strings.heroTitle}
-        </h1>
+          <p className="hero-enter-delay type-body mt-5 max-w-[44ch] text-gold-100/90">
+            {strings.heroSubtitle}
+          </p>
 
-        <p className="mt-4 max-w-xl text-base leading-relaxed text-gold-100/90 drop-shadow-[0_2px_10px_rgba(5,9,20,0.9)] sm:mt-5 sm:text-lg">
-          {strings.heroSubtitle}
-        </p>
-
-        <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
-          <button
-            type="button"
-            onClick={() => scrollTo('chapter-1')}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold-400 to-gold-300 px-7 py-3.5 text-sm font-semibold text-midnight-950 shadow-[0_8px_28px_rgba(234,179,75,0.35)] transition hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-200 sm:w-auto sm:text-base"
-          >
-            <span>{strings.heroPrimaryCta}</span>
-            <ChevronDown className="h-4 w-4" aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollTo('share-hub')}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold-300/40 bg-midnight-900/75 px-6 py-3.5 text-sm font-medium text-gold-100 backdrop-blur-md transition hover:border-gold-300/70 hover:bg-midnight-800/85 sm:w-auto sm:text-base"
-          >
-            <Gift className="h-4 w-4 text-gold-300" aria-hidden="true" />
-            <span>{strings.heroSecondaryCta}</span>
-          </button>
-        </div>
-
-        <div className="mt-10 flex flex-col items-center gap-1 text-xs tracking-widest text-gold-200/70">
-          <span>{strings.scrollHint}</span>
-          <ChevronDown className="h-4 w-4 animate-bounce text-gold-300/80" aria-hidden="true" />
+          <div className="hero-enter-delay mt-8">
+            <button
+              type="button"
+              onClick={handleStart}
+              className="type-body inline-flex items-center gap-2.5 rounded-full bg-gold-300 px-7 py-3 font-medium text-midnight-950 transition-colors duration-200 ease-out hover:bg-gold-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-100 focus-visible:ring-offset-2 focus-visible:ring-offset-midnight-950"
+            >
+              <span>{strings.heroPrimaryCta}</span>
+              <ArrowDown className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
     </section>
