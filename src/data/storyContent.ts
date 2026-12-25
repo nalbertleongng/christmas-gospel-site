@@ -120,8 +120,8 @@ export const CONTENT: Record<Lang, SiteStrings> = {
     heroPrimaryCta: '翻開第一章',
     heroSecondaryCta: '下載及分享聖誕卡',
     scrollHint: '向下滑動，靜心細閱',
-    scriptureLabel: '聖經記載（意譯）',
-    paraphraseDisclaimer: '以上為配合現代語氣的原創意譯，歡迎翻閱聖經原文細讀。',
+    scriptureLabel: '和合本聖經',
+    paraphraseDisclaimer: '以上經文引自《和合本聖經》（繁體，公有領域）。',
     chapters: [
       {
         id: 'chapter-1',
@@ -153,8 +153,8 @@ export const CONTENT: Record<Lang, SiteStrings> = {
           '創造天地的主，沒有選擇出生在金碧輝煌的皇宮，而是降生在尋常百姓最容易親近的地方——提醒我們，祂來到世上，是為了貼近每一個平凡人的心。',
         ],
         scripture: {
-          reference: '路加福音 2:1–7',
-          paraphrase: '他們在伯利恆的時候，馬利亞的產期到了，就生了頭胎的兒子，用布包起來，放在馬槽裡，因為客店裡沒有地方給他們住宿。',
+          reference: '路加福音 2:6–7',
+          paraphrase: '他們在那裡的時候，馬利亞的產期到了，就生了頭胎的兒子，用布包起來，放在馬槽裡，因為客店裡沒有地方。',
         },
         historicalNote: '聖經原文明確記載嬰孩耶穌被放在「馬槽」中；至於木造馬廄、牛驢相伴等畫面，則屬於歷代藝術家為呈現當時簡樸環境所作的溫馨詮釋。',
       },
@@ -173,8 +173,8 @@ export const CONTENT: Record<Lang, SiteStrings> = {
           '接著，天空中出現一大隊天軍，一同讚美神，宣告至高之處的榮耀歸於神，在地上平安歸於祂所喜悅的人。這個好消息，不是留給權貴的專利，而是獻給每一個渴望平安的人。',
         ],
         scripture: {
-          reference: '路加福音 2:8–14',
-          paraphrase: '天使對牧羊人說：「不用害怕！我給你們帶來一個關乎全人類的大好消息：今天在大衛的城裡，為你們生了一位救主，就是主基督。」隨即眾天軍一同頌讚神，宣告平安臨到人間。',
+          reference: '路加福音 2:10–14',
+          paraphrase: '那天使對他們說：「不要懼怕！我報給你們大喜的信息，是關乎萬民的；因今天在大衛的城裡，為你們生了救主，就是主基督。你們要看見一個嬰孩，包著布，臥在馬槽裡，那就是記號了。」忽然，有一大隊天兵同那天使讚美神說：「在至高之處榮耀歸與神！在地上平安歸與他所喜悅的人！」',
         },
       },
       {
@@ -202,8 +202,8 @@ export const CONTENT: Record<Lang, SiteStrings> = {
               '親眼見證之後，牧羊人滿心歡喜地把天使所說的話傳開，並一邊回去一邊讚美神。馬利亞則把這一切細細記在心裡，反覆思量。',
             ],
             scripture: {
-              reference: '路加福音 2:15–20',
-              paraphrase: '牧羊人急忙前往伯利恆，找到了馬利亞、約瑟和躺在馬槽裡的嬰孩。他們把天使報給他們的喜訊分享出來，並因所見所聞滿懷喜樂地歸榮耀給神。',
+              reference: '路加福音 2:16–20',
+              paraphrase: '他們急忙去了，就尋見馬利亞和約瑟，又有那嬰孩臥在馬槽裡。既然看見，就把天使論這孩子的話傳開了。凡聽見的，就詫異牧羊之人對他們所說的話。馬利亞卻把這一切的事存在心裡，反復思想。牧羊的人回去了，因所聽見所看見的一切事，正如天使向他們所說的，就歸榮耀與神，讚美他。',
             },
           },
           {
@@ -218,8 +218,8 @@ export const CONTENT: Record<Lang, SiteStrings> = {
               '這時候，耶穌已經是一位「小孩子」，並與母親馬利亞住在「房子」裡，而非降生當晚的馬槽。博士們滿心歡喜地進屋俯伏敬拜，並打開寶盒，獻上黃金、乳香和沒藥作為尊貴的禮物。',
             ],
             scripture: {
-              reference: '馬太福音 2:1–12',
-              paraphrase: '幾位來自東方的博士追隨星光來到伯利恆，星停在小孩子所在之處的上空。他們進了房子，看見小孩子和祂的母親馬利亞，便俯伏敬拜，獻上黃金、乳香和沒藥。',
+              reference: '馬太福音 2:9–11',
+              paraphrase: '他們聽見王的話，就去了。在東方所看見的那星，忽然在他們前頭行，直行到小孩子的地方，就在上頭停住了。他們看見那星，就大大的歡喜；進了房子，看見小孩子和他母親馬利亞，就俯伏拜那小孩子，揭開寶盒，拿黃金、乳香、沒藥為禮物獻給他。',
             },
             historicalNote: '聖經小知識：馬太福音沒有說明博士的確實人數，傳統常繪作「三位」，是源於他們獻上的三樣禮物（黃金、乳香、沒藥）；且他們的來訪是獨立於降生當晚的較後事件。',
           },
@@ -262,7 +262,7 @@ export const CONTENT: Record<Lang, SiteStrings> = {
         ],
         scripture: {
           reference: '約翰福音 3:16 · 馬太福音 1:21',
-          paraphrase: '神如此深愛世人，甚至賜下祂的獨生子，叫一切相信祂的人不致滅亡，反得永恆的生命。天使亦曾宣告，祂要起名叫「耶穌」，因為祂要把人從罪惡與捆綁中拯救出來。',
+          paraphrase: '「神愛世人，甚至將他的獨生子賜給他們，叫一切信他的，不至滅亡，反得永生。」（約翰福音 3:16）\n「他將要生一個兒子，你要給他起名叫耶穌，因他要將自己的百姓從罪惡裡救出來。」（馬太福音 1:21）',
         },
       },
     ],
@@ -331,7 +331,7 @@ export const CONTENT: Record<Lang, SiteStrings> = {
     footer: {
       blessing: '願平安、喜樂與愛，在這個聖誕節充滿你的家。',
       accuracyTitle: '聖經忠實性與版權說明',
-      accuracyText: '本故事忠實依據新約聖經《路加福音》1–2 章、《馬太福音》1–2 章及《約翰福音》3:16 編寫，清晰區分聖經史實與藝術詮釋（例如牧羊人與東方博士之探訪屬不同時期事件）。頁面中引述之經文均為原創現代意譯，尊重各聖經譯本版權。',
+      accuracyText: '本故事忠實依據新約聖經《路加福音》1–2 章、《馬太福音》1–2 章及《約翰福音》3:16 編寫，清晰區分聖經史實與藝術詮釋（例如牧羊人與東方博士之探訪屬不同時期事件）。頁面中之中文經文均引自《和合本聖經》（繁體，公有領域）。',
       copyright: 'The Greatest Gift — A Christmas Story · 最珍貴的禮物',
     },
   },
@@ -559,7 +559,7 @@ export const CONTENT: Record<Lang, SiteStrings> = {
     footer: {
       blessing: 'May peace, warmth, and hope fill your home this Christmas.',
       accuracyTitle: 'Biblical Accuracy & Copyright Note',
-      accuracyText: 'This story faithfully follows Luke 1–2, Matthew 1–2, and John 3:16, clearly distinguishing biblical narrative from artistic tradition (such as the shepherds’ visit and the wise men’s later visit being separate events). Scripture summaries use original paraphrases respecting Bible translation copyrights.',
+      accuracyText: 'This story faithfully follows Luke 1–2, Matthew 1–2, and John 3:16, clearly distinguishing biblical narrative from artistic tradition (such as the shepherds’ visit and the wise men’s later visit being separate events). Traditional Chinese scripture quotations are taken from the Chinese Union Version (CUV, public domain); English summaries use original paraphrases respecting Bible translation copyrights.',
       copyright: 'The Greatest Gift — A Christmas Story · 最珍貴的禮物',
     },
   },

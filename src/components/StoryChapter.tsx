@@ -130,9 +130,10 @@ export const StoryChapter: React.FC<StoryChapterProps> = ({ chapter, strings }) 
                       {strings.scriptureLabel} · {scene.scripture.reference}
                     </span>
                   </div>
-                  <p className="font-story text-sm leading-relaxed text-gold-100/95 sm:text-base">
+                  <p className="whitespace-pre-line font-story text-sm leading-relaxed text-gold-100/95 sm:text-base">
                     {scene.scripture.paraphrase}
                   </p>
+                  <p className="mt-2 text-[11px] text-gold-200/60">{strings.paraphraseDisclaimer}</p>
                 </blockquote>
 
                 {scene.historicalNote && (
@@ -173,7 +174,7 @@ export const StoryChapter: React.FC<StoryChapterProps> = ({ chapter, strings }) 
                 {strings.scriptureLabel} · {chapter.scripture.reference}
               </span>
             </div>
-            <p className="font-story text-sm leading-relaxed text-gold-100/95 sm:text-base">
+            <p className="whitespace-pre-line font-story text-sm leading-relaxed text-gold-100/95 sm:text-base">
               {chapter.scripture.paraphrase}
             </p>
             <p className="mt-2 text-[11px] text-gold-200/60">{strings.paraphraseDisclaimer}</p>

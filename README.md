@@ -99,4 +99,4 @@ Because animated GIF files inside WhatsApp and WeChat cannot reliably embed clic
 - Follows **Luke 2:1–20**, **Matthew 1:21**, **Matthew 2:1–12**, and **John 3:16**.
 - Clearly distinguishes the shepherds' visit on the night of Jesus' birth (Luke 2) from the wise men's separate later visit to a house when Jesus was a young child (Matthew 2).
 - Distinguishes biblical text from artistic tradition (such as wooden stable imagery and the traditional number "three" for the wise men).
-- Uses original modern-language paraphrases to respect Bible translation copyrights.
+- Uses the Traditional Chinese Union Version (和合本聖經, public domain) for Chinese scripture quotations, and original modern-language paraphrases for English.
